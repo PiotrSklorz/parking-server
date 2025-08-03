@@ -1,0 +1,13 @@
+version: '3.8'
+services:
+  postgres-for-parking:
+    image: postgres:latest
+    container_name: postgres-for-parking
+    restart: always
+    ports:
+      - "5432:5432"
+    environment:
+      POSTGRES_PASSWORD: admin
+      POSTGRES_DB: parking_db
+    volumes:
+      - ./init:/docker-entrypoint-initdb.d
